@@ -15,4 +15,16 @@ public interface Theme {
 
     // Add more methods as needed
     Font getFont();
+
+    Color getLabelBackgroundColor();
+
+    Color getLabelTextColor();
+
+    Color getTitleBackgroundColor();
+
+    Color getTitleTextColor();
+
+    Color getInputBackgroundColor();
+
+    Color getInputTextColor();
 }

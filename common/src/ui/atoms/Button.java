@@ -6,15 +6,15 @@ import config.ThemeBinder;
 import config.theme.interfaces.Theme;
 import config.theme.interfaces.ThemeObserver;
 
-public class ThemedButton extends JButton implements ThemeObserver {
+public class Button extends JButton implements ThemeObserver {
 
-    public ThemedButton(String text) {
+    public Button(String text) {
         super(text);
         // Desactivamos el pintado predeterminado para que nuestros colores destaquen
         this.setContentAreaFilled(false);
         this.setOpaque(true);
         this.setFocusPainted(false);
-        
+
         // Nos suscribimos a los cambios de tema de forma automática
         ThemeBinder.bind(this, this);
     }

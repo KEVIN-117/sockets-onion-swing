@@ -1,16 +1,16 @@
 package bootstrap;
 
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.plaf.nimbus.NimbusLookAndFeel;
 
 import config.ThemeManager;
 import config.theme.DarkTheme;
 import config.theme.LightTheme;
-import ui.atoms.ThemedButton;
-import ui.pages.ThemedPage;
+import ui.atoms.Button;
+import ui.pages.ClientLoginPage;
 
 public class MainClient {
     public static void main(String[] args) {
@@ -24,34 +24,32 @@ public class MainClient {
             frame.setLocationRelativeTo(null);
             try {
                 UIManager.setLookAndFeel(new NimbusLookAndFeel());
-            } catch (UnsupportedLookAndFeelException e) {
-                // TODO Auto-generated catch block
+            } catch (Exception e) {
                 e.printStackTrace();
             }
 
-            // 2. Usamos nuestra ThemedPage como panel principal
-            ThemedPage mainPage = new ThemedPage();
+            ThemeManager manager = ThemeManager.getInstance();
+            manager.setTheme(new DarkTheme());
 
-            // 3. Creamos un botón atómico tematizado
-            ThemedButton toggleThemeBtn = new ThemedButton("Alternar a Dark Theme");
+            ClientLoginPage mainPage = new ui.pages.ClientLoginPage();
 
-            // 4. Lógica para cambiar de tema al hacer clic
-            toggleThemeBtn.addActionListener(e -> {
-                ThemeManager manager = ThemeManager.getInstance();
-                if (manager.getCurrentTheme() instanceof LightTheme) {
-                    manager.setTheme(new DarkTheme());
-                    toggleThemeBtn.setText("Alternar a Light Theme");
-                } else {
+            Button themeToggleBtn = new Button("Toggle Theme");
+            themeToggleBtn.addActionListener(e -> {
+                if (manager.getCurrentTheme() instanceof DarkTheme) {
                     manager.setTheme(new LightTheme());
-                    toggleThemeBtn.setText("Alternar a Dark Theme");
+                } else {
+                    manager.setTheme(new DarkTheme());
                 }
             });
 
-            // Agregamos el botón a la página y la página a la ventana
-            mainPage.add(toggleThemeBtn);
-            frame.add(mainPage);
+            // Use a wrapper panel to hold both the login page and the toggle button
+            JPanel wrapper = new JPanel(new java.awt.BorderLayout());
+            wrapper.add(mainPage, java.awt.BorderLayout.CENTER);
 
-            // Mostramos la ventana
+            wrapper.add(themeToggleBtn, java.awt.BorderLayout.SOUTH);
+
+            frame.add(wrapper);
+
             frame.setVisible(true);
         });
     }

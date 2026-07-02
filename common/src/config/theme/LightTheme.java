@@ -34,7 +34,43 @@ public class LightTheme implements Theme {
     @Override
     public Font getFont() {
         // Outfit es una tipografía geométrica, moderna y amigable
-        return new Font("Outfit", Font.PLAIN, 14); 
+        return new Font("Outfit", Font.PLAIN, 14);
+    }
+
+    @Override
+    public Color getLabelBackgroundColor() {
+        // Fondo de etiqueta claro
+        return new Color(241, 245, 249); // #F1F5F9
+    }
+
+    @Override
+    public Color getLabelTextColor() {
+        // Texto de etiqueta oscuro
+        return new Color(15, 23, 42); // #0F172A
+    }
+
+    @Override
+    public Color getTitleBackgroundColor() {
+        // Fondo de título claro
+        return new Color(241, 245, 249); // #F1F5F9
+    }
+
+    @Override
+    public Color getTitleTextColor() {
+        // Texto de título oscuro
+        return new Color(15, 23, 42); // #0F172A
+    }
+
+    @Override
+    public Color getInputBackgroundColor() {
+        // Blanco puro para los inputs
+        return new Color(255, 255, 255); // #FFFFFF
+    }
+
+    @Override
+    public Color getInputTextColor() {
+        // Texto de input oscuro
+        return new Color(15, 23, 42); // #0F172A
     }
 
 }
