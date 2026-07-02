@@ -1,18 +1,44 @@
-## Getting Started
+# Módulo Client 📱
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+El módulo **Client** actúa como el punto de consumo final. Provee las herramientas (hilos y sockets del lado del cliente) para acoplarse al servidor central e interactuar en la red de forma eficiente.
 
-## Folder Structure
+## 🌐 Flujo Arquitectónico del Cliente
 
-The workspace contains two folders by default, where:
+```mermaid
+graph TD
+    A[MainClient Bootstrap] --> B[ThemeManager Initialization]
+    B --> C[Renderizar UI: ClientLoginPage]
+    C -->|Submit Username| D{Validar Input Vacío}
+    D -- Válido --> E[Socket: Conectar al IP/Puerto del Server]
+    D -- Inválido --> F[Mostrar Error]
+    
+    E --> G[Hilo Lector de Mensajes del Servidor]
+    E --> H[Interfaz de Chat / Dashboard]
+```
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## 🔍 Descripción Microscópica
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+El diseño de este módulo está fuertemente enfocado en el aislamiento de las operaciones de red (`java.net.Socket`) de las operaciones gráficas (Java Swing).
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+### `ui.pages.ClientLoginPage`
+Representa el punto de validación inicial. Reutiliza el organismo `LoginForm` pero, a diferencia del servidor, este inyecta un solo campo atómico (`Input` simple, no `PasswordInput`) llamado "Username".
+- Valida que el String proporcionado no esté vacío (`!user.trim().isEmpty()`).
+- Al presionar **Connect**, la UI delega la información al controlador de Sockets para iniciar el apretón de manos (Handshake) TCP/IP con el servidor e inicializar los Flujos de Entrada y Salida (`InputStream`/`OutputStream`).
 
-## Dependency Management
+## 🛠️ Cómo Compilar y Ejecutar Individualmente
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+Si te encuentras dentro de la carpeta `client` y quieres ejecutarlo desde consola:
+
+*Asegúrate de que tus variables de entorno tengan `javac` configurado y de hacer referencia a `common/src`.*
+
+```bash
+# Compilar referenciando al módulo common
+javac -d ../out -sourcepath src;../common/src src/ui/pages/ClientLoginPage.java 
+# (Reemplazar con src/bootstrap/MainClient.java si se ha creado la clase principal)
+
+# Ejecutar
+java -cp ../out ui.pages.ClientLoginPage
+```
+
+> **Tips de Testeo (Testing):**
+> Dado que la arquitectura está basada en hilos, es completamente válido y recomendado abrir varias consolas (terminales) y ejecutar el comando `java` múltiples veces. Esto generará distintas ventanas de `ClientLoginPage` totalmente independientes corriendo en su propia Máquina Virtual de Java (JVM), permitiéndote probar la concurrencia del Servidor.
